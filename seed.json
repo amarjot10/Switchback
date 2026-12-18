@@ -1,0 +1,415 @@
+{
+  "asOf": "2027-06-07T09:45:00Z",
+  "tours": [
+    {
+      "id": "dolomites",
+      "name": "Dolomites High Passes",
+      "country": "Italy",
+      "dateLabel": "12–18 Jun",
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-18",
+      "priceEUR": 2490,
+      "capacity": 16,
+      "surface": "Road",
+      "base": "Bolzano",
+      "distanceKm": 548,
+      "ascentM": 9800
+    },
+    {
+      "id": "mallorca",
+      "name": "Mallorca Coast",
+      "country": "Spain",
+      "dateLabel": "20–24 Jun",
+      "startDate": "2027-06-20",
+      "endDate": "2027-06-24",
+      "priceEUR": 1590,
+      "capacity": 12,
+      "surface": "Road",
+      "base": "Palma",
+      "distanceKm": 362,
+      "ascentM": 4200
+    },
+    {
+      "id": "tuscany",
+      "name": "Tuscany Gravel",
+      "country": "Italy",
+      "dateLabel": "26–30 Jun",
+      "startDate": "2027-06-26",
+      "endDate": "2027-06-30",
+      "priceEUR": 1890,
+      "capacity": 14,
+      "surface": "Gravel",
+      "base": "Siena",
+      "distanceKm": 305,
+      "ascentM": 3600
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland Highlands",
+      "country": "Iceland",
+      "dateLabel": "3–10 Jul",
+      "startDate": "2027-07-03",
+      "endDate": "2027-07-10",
+      "priceEUR": 3290,
+      "capacity": 7,
+      "surface": "Gravel",
+      "base": "Reykjavík",
+      "distanceKm": 492,
+      "ascentM": 5700
+    },
+    {
+      "id": "provence",
+      "name": "Provence Loop",
+      "country": "France",
+      "dateLabel": "14–18 Jul",
+      "startDate": "2027-07-14",
+      "endDate": "2027-07-18",
+      "priceEUR": 1650,
+      "capacity": 14,
+      "surface": "Road",
+      "base": "Avignon",
+      "distanceKm": 380,
+      "ascentM": 4420
+    },
+    {
+      "id": "girona",
+      "name": "Girona Classics",
+      "country": "Spain",
+      "dateLabel": "22–27 Jul",
+      "startDate": "2027-07-22",
+      "endDate": "2027-07-27",
+      "priceEUR": 1990,
+      "capacity": 12,
+      "surface": "Road",
+      "base": "Girona",
+      "distanceKm": 458,
+      "ascentM": 6300
+    }
+  ],
+  "bookings": [
+    {
+      "id": "SB-1084",
+      "name": "Maya Chen",
+      "email": "maya.chen@example.com",
+      "tourId": "dolomites",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-07T09:42:00.000Z"
+    },
+    {
+      "id": "SB-1083",
+      "name": "Jonas Weber",
+      "email": "jonas.weber@example.com",
+      "tourId": "mallorca",
+      "riders": 1,
+      "status": "Pending",
+      "createdAt": "2027-06-07T08:37:00.000Z"
+    },
+    {
+      "id": "SB-1082",
+      "name": "Amara Singh",
+      "email": "amara.singh@example.com",
+      "tourId": "tuscany",
+      "riders": 3,
+      "status": "Confirmed",
+      "createdAt": "2027-06-07T07:32:00.000Z"
+    },
+    {
+      "id": "SB-1081",
+      "name": "Felix Martin",
+      "email": "felix.martin@example.com",
+      "tourId": "iceland",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-07T06:27:00.000Z"
+    },
+    {
+      "id": "SB-1080",
+      "name": "Elena Rossi",
+      "email": "elena.rossi@example.com",
+      "tourId": "provence",
+      "riders": 1,
+      "status": "Cancelled",
+      "createdAt": "2027-06-06T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1079",
+      "name": "Noah Park",
+      "email": "noah.park@example.com",
+      "tourId": "girona",
+      "riders": 2,
+      "status": "Pending",
+      "createdAt": "2027-06-06T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1078",
+      "name": "Ava Brooks",
+      "email": "ava.brooks@example.com",
+      "tourId": "dolomites",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-06T14:32:00.000Z"
+    },
+    {
+      "id": "SB-1077",
+      "name": "Nico García",
+      "email": "nico.garcia@example.com",
+      "tourId": "tuscany",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-06T12:27:00.000Z"
+    },
+    {
+      "id": "SB-1076",
+      "name": "Oscar Jensen",
+      "email": "oscar.jensen@example.com",
+      "tourId": "iceland",
+      "riders": 2,
+      "status": "Pending",
+      "createdAt": "2027-06-06T10:22:00.000Z"
+    },
+    {
+      "id": "SB-1075",
+      "name": "Zara Ali",
+      "email": "zara.ali@example.com",
+      "tourId": "dolomites",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-06T08:17:00.000Z"
+    },
+    {
+      "id": "SB-1074",
+      "name": "Emil Fischer",
+      "email": "emil.fischer@example.com",
+      "tourId": "mallorca",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-05T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1073",
+      "name": "Bea Novak",
+      "email": "bea.novak@example.com",
+      "tourId": "girona",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-05T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1072",
+      "name": "Pia Costa",
+      "email": "pia.costa@example.com",
+      "tourId": "iceland",
+      "riders": 1,
+      "status": "Cancelled",
+      "createdAt": "2027-06-04T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1071",
+      "name": "Evan Adams",
+      "email": "evan.adams@example.com",
+      "tourId": "dolomites",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-04T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1070",
+      "name": "Noor Patel",
+      "email": "noor.patel@example.com",
+      "tourId": "provence",
+      "riders": 1,
+      "status": "Pending",
+      "createdAt": "2027-06-04T14:32:00.000Z"
+    },
+    {
+      "id": "SB-1069",
+      "name": "Ben Wallace",
+      "email": "ben.wallace@example.com",
+      "tourId": "mallorca",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-04T12:27:00.000Z"
+    },
+    {
+      "id": "SB-1068",
+      "name": "Ana Silva",
+      "email": "ana.silva@example.com",
+      "tourId": "dolomites",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-04T10:22:00.000Z"
+    },
+    {
+      "id": "SB-1067",
+      "name": "Alex Kim",
+      "email": "alex.kim@example.com",
+      "tourId": "mallorca",
+      "riders": 3,
+      "status": "Confirmed",
+      "createdAt": "2027-06-03T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1066",
+      "name": "Robin Hughes",
+      "email": "robin.hughes@example.com",
+      "tourId": "iceland",
+      "riders": 2,
+      "status": "Cancelled",
+      "createdAt": "2027-06-03T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1065",
+      "name": "Tariq Khan",
+      "email": "tariq.khan@example.com",
+      "tourId": "girona",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-03T14:32:00.000Z"
+    },
+    {
+      "id": "SB-1064",
+      "name": "Lea Dubois",
+      "email": "lea.dubois@example.com",
+      "tourId": "provence",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-02T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1063",
+      "name": "Owen Walsh",
+      "email": "owen.walsh@example.com",
+      "tourId": "tuscany",
+      "riders": 1,
+      "status": "Pending",
+      "createdAt": "2027-06-01T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1062",
+      "name": "Ken Ito",
+      "email": "ken.ito@example.com",
+      "tourId": "girona",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-06-01T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1061",
+      "name": "Isla Wilson",
+      "email": "isla.wilson@example.com",
+      "tourId": "dolomites",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-06-01T14:32:00.000Z"
+    },
+    {
+      "id": "SB-1060",
+      "name": "Sofía Ruiz",
+      "email": "sofia.ruiz@example.com",
+      "tourId": "dolomites",
+      "riders": 3,
+      "status": "Confirmed",
+      "createdAt": "2027-05-31T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1059",
+      "name": "Tom Baker",
+      "email": "tom.baker@example.com",
+      "tourId": "provence",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-05-31T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1058",
+      "name": "Lina Berg",
+      "email": "lina.berg@example.com",
+      "tourId": "mallorca",
+      "riders": 2,
+      "status": "Cancelled",
+      "createdAt": "2027-05-30T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1057",
+      "name": "Ali Rahman",
+      "email": "ali.rahman@example.com",
+      "tourId": "iceland",
+      "riders": 2,
+      "status": "Pending",
+      "createdAt": "2027-05-29T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1056",
+      "name": "Vera Lange",
+      "email": "vera.lange@example.com",
+      "tourId": "girona",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-05-29T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1055",
+      "name": "Ella Miller",
+      "email": "ella.miller@example.com",
+      "tourId": "tuscany",
+      "riders": 3,
+      "status": "Confirmed",
+      "createdAt": "2027-05-29T14:32:00.000Z"
+    },
+    {
+      "id": "SB-1054",
+      "name": "Max Huang",
+      "email": "max.huang@example.com",
+      "tourId": "mallorca",
+      "riders": 1,
+      "status": "Pending",
+      "createdAt": "2027-05-28T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1053",
+      "name": "Mina Shah",
+      "email": "mina.shah@example.com",
+      "tourId": "tuscany",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-05-27T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1052",
+      "name": "Theo Grant",
+      "email": "theo.grant@example.com",
+      "tourId": "dolomites",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-05-27T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1051",
+      "name": "Nina Hall",
+      "email": "nina.hall@example.com",
+      "tourId": "provence",
+      "riders": 2,
+      "status": "Pending",
+      "createdAt": "2027-05-26T18:42:00.000Z"
+    },
+    {
+      "id": "SB-1050",
+      "name": "Hugo Pinto",
+      "email": "hugo.pinto@example.com",
+      "tourId": "iceland",
+      "riders": 1,
+      "status": "Confirmed",
+      "createdAt": "2027-05-26T16:37:00.000Z"
+    },
+    {
+      "id": "SB-1049",
+      "name": "Ivy Evans",
+      "email": "ivy.evans@example.com",
+      "tourId": "girona",
+      "riders": 2,
+      "status": "Confirmed",
+      "createdAt": "2027-05-25T18:42:00.000Z"
+    }
+  ]
+}
