@@ -44,18 +44,18 @@ curl -X POST http://127.0.0.1:4317/demo/fail-create
 
 ## Architecture: Server vs. Browser
 
-- **Server Components (`src/app/page.tsx`, `src/app/bookings/page.tsx`):**
-  - Fetch initial data directly from the API with `cache: "no-store"` (`force-dynamic`) so reloads and SSR deliver meaningful initial HTML immediately (next departure, 7-day activity chart, recent bookings, and the URL-filtered bookings page).
-  - Parse and validate initial query parameters (`q`, `status`, `tour`, `sort`, `page`) before requesting `/bookings`.
+- **Server Components (`src/app/page.tsx`, `src/app/bookings/page.tsx`, `src/app/tours/page.tsx`, `src/app/tours/[id]/page.tsx`):**
+  - Fetch initial data directly from the API with `cache: "no-store"` (`force-dynamic`) so reloads and SSR deliver meaningful initial HTML immediately.
+  - Parse and validate initial query parameters (`q`, `status`, `tour`, `sort`, `page`) via `parseBookingQuery` before requesting `/bookings`.
 - **Client Components (`src/components/*Client.tsx`, drawers):**
-  - Manage interactive state that belongs in the browser: live URL-synced search/filter/sort/paging with `AbortController` + request-ID race protection, keyboard-accessible slide-over drawers (Escape, focus trap, focus return), draft form state, live total recalculation, validation announcements, idempotency key reuse on retry, and post-save refresh (`router.refresh()` + tour refetch).
+  - Manage interactive state that belongs in the browser: debounced URL-synced search/filter/sort/paging with `AbortController` + request-ID race protection, keyboard-accessible slide-over drawers (Escape, focus trap, focus return), draft form state, live total recalculation, validation announcements, idempotency key reuse on retry, and post-save refresh (`router.refresh()` + tour refetch).
 
 ## Testing Coverage
 
 - `src/__tests__/NewBookingDrawer.test.tsx`:
   - Overbooking prevention (4 riders when 3 remain in Dolomites), recalculating to 2 riders (`€4,980`), and successful creation.
   - Preserving draft state and reusing `Idempotency-Key` on a `503` retry.
-  - Handling a `409` capacity conflict by updating displayed remaining spots while preserving the draft.
+  - Handling a `409` capacity conflict by updating displayed remaining spots while preserving the draft (including after a background `tours` refresh).
 - `src/__tests__/BookingsClient.test.tsx`:
   - Race-condition guard ensuring a late-arriving slow request never overwrites a newer result.
   - Error state recovery via the **Try again** button.
@@ -68,4 +68,3 @@ I keep booking detail links scoped as a `?booking=SB-1084` query parameter on `/
 
 - The `mock-api.mjs` server is an in-memory local fixture and resets on restart.
 - The **Booking Details** deep link (`?booking=<id>`) works on `/bookings`, while opening details from `/` (Overview) or `/tours/[id]` stays local to that view to avoid unexpected route transitions.
-
