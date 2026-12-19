@@ -1,19 +1,26 @@
-import type { BookingStatus, DailyBookingCount, Tour } from "./types";
+import type { DailyBookingCount, Tour } from "./types";
 
-const eurFormatter = new Intl.NumberFormat("en-IE", {
+const eurFormat = new Intl.NumberFormat("en-IE", {
   style: "currency",
   currency: "EUR",
   maximumFractionDigits: 0,
 });
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
   timeZone: "UTC",
 });
 
-const longDateFormatter = new Intl.DateTimeFormat("en-GB", {
+const timeFormat = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "UTC",
+});
+
+const longDateFormat = new Intl.DateTimeFormat("en-GB", {
   weekday: "long",
   day: "numeric",
   month: "long",
@@ -21,84 +28,77 @@ const longDateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-const shortWeekdayFormatter = new Intl.DateTimeFormat("en-GB", {
+const weekdayFormat = new Intl.DateTimeFormat("en-GB", {
   weekday: "short",
   timeZone: "UTC",
 });
 
-const shortDateFormatter = new Intl.DateTimeFormat("en-GB", {
+const dayMonthFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   timeZone: "UTC",
 });
 
-const timeUtcFormatter = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-  timeZone: "UTC",
-});
-
 export function formatEUR(amount: number): string {
-  return eurFormatter.format(amount);
+  return eurFormat.format(amount);
 }
 
-export function formatDateUTC(isoString: string): string {
-  return dateFormatter.format(new Date(isoString));
+export function formatDateUTC(iso: string): string {
+  return dateFormat.format(new Date(iso));
 }
 
-export function formatDateTimeUTC(isoString: string): string {
-  const date = new Date(isoString);
-  return `${dateFormatter.format(date)}, ${timeUtcFormatter.format(date)} UTC`;
+export function formatDateTimeUTC(iso: string): string {
+  const date = new Date(iso);
+  return `${dateFormat.format(date)}, ${timeFormat.format(date)} UTC`;
 }
 
-export function formatSyncedTimeUTC(isoString: string): string {
-  return `${timeUtcFormatter.format(new Date(isoString))} UTC`;
+export function formatSyncedTimeUTC(iso: string): string {
+  return `${timeFormat.format(new Date(iso))} UTC`;
 }
 
-export function formatLongDateUTC(isoString: string, compactWeekday = false): string {
-  const date = new Date(isoString);
-  if (!compactWeekday) {
-    return longDateFormatter.format(date);
-  }
-  const weekday = shortWeekdayFormatter.format(date);
-  const rest = new Intl.DateTimeFormat("en-GB", {
+export function formatLongDateUTC(iso: string, shortWeekday = false): string {
+  const date = new Date(iso);
+  if (!shortWeekday) return longDateFormat.format(date);
+
+  const weekday = weekdayFormat.format(date);
+  const day = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(date);
-  return `${weekday}, ${rest}`;
+  return `${weekday}, ${day}`;
 }
 
-export function formatWeekdayUTC(dateString: string): string {
-  return shortWeekdayFormatter.format(new Date(`${dateString}T00:00:00Z`));
+export function formatWeekdayUTC(dateStr: string): string {
+  return weekdayFormat.format(new Date(`${dateStr}T00:00:00Z`));
 }
 
 export function formatDayMonthRangeUTC(startDate: string, endDate: string): string {
-  const s = new Date(`${startDate}T00:00:00Z`);
-  const e = new Date(`${endDate}T00:00:00Z`);
-  if (s.getUTCMonth() === e.getUTCMonth() && s.getUTCFullYear() === e.getUTCFullYear()) {
-    return `${s.getUTCDate()}–${shortDateFormatter.format(e)}`;
+  const start = new Date(`${startDate}T00:00:00Z`);
+  const end = new Date(`${endDate}T00:00:00Z`);
+  const sameMonth =
+    start.getUTCMonth() === end.getUTCMonth() &&
+    start.getUTCFullYear() === end.getUTCFullYear();
+
+  if (sameMonth) {
+    return `${start.getUTCDate()}–${dayMonthFormat.format(end)}`;
   }
-  return `${shortDateFormatter.format(s)}–${shortDateFormatter.format(e)}`;
+  return `${dayMonthFormat.format(start)}–${dayMonthFormat.format(end)}`;
 }
 
 export function formatTourDateWithYear(tour: Pick<Tour, "dateLabel" | "startDate">): string {
-  const year = tour.startDate.slice(0, 4);
-  return `${tour.dateLabel} ${year}`;
+  return `${tour.dateLabel} ${tour.startDate.slice(0, 4)}`;
 }
 
 export function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return (parts[0]?.slice(0, 2) ?? "?").toUpperCase();
-  const first = parts[0]?.[0] ?? "";
-  const last = parts[parts.length - 1]?.[0] ?? "";
-  return `${first}${last}`.toUpperCase();
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  if (words.length === 1) return words[0]!.slice(0, 2).toUpperCase();
+  return `${words[0]![0]}${words[words.length - 1]![0]}`.toUpperCase();
 }
 
-const AVATAR_PALETTES: ReadonlyArray<{ bg: string; fg: string }> = [
+const AVATAR_COLORS = [
   { bg: "#e6eef8", fg: "#1e3a5f" },
   { bg: "#eaf4d7", fg: "#2a4511" },
   { bg: "#f8e8e4", fg: "#6e2a1e" },
@@ -107,16 +107,12 @@ const AVATAR_PALETTES: ReadonlyArray<{ bg: string; fg: string }> = [
   { bg: "#faedd7", fg: "#6a4208" },
 ];
 
-export function getAvatarPalette(seed: string): { bg: string; fg: string } {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+export function getAvatarPalette(name: string) {
+  let total = 0;
+  for (let i = 0; i < name.length; i++) {
+    total += name.charCodeAt(i);
   }
-  return AVATAR_PALETTES[hash % AVATAR_PALETTES.length] ?? AVATAR_PALETTES[0]!;
-}
-
-export function getStatusLabel(status: BookingStatus): string {
-  return status;
+  return AVATAR_COLORS[total % AVATAR_COLORS.length]!;
 }
 
 export function getTourImagePath(tourId: string): string {
@@ -139,40 +135,27 @@ export interface ActivitySummary {
 }
 
 export function calculateActivitySummary(days: DailyBookingCount[]): ActivitySummary {
-  const padded = days.slice(-14);
-  const midpoint = Math.max(0, padded.length - 7);
-  const previousDays = padded.slice(0, midpoint);
-  const recentDays = padded.slice(midpoint);
+  const last14 = days.slice(-14);
+  const splitAt = Math.max(0, last14.length - 7);
+  const previousDays = last14.slice(0, splitAt);
+  const recentDays = last14.slice(splitAt);
 
-  const previousTotal = previousDays.reduce((sum, day) => sum + day.count, 0);
-  const currentTotal = recentDays.reduce((sum, day) => sum + day.count, 0);
+  const previousTotal = previousDays.reduce((sum, d) => sum + d.count, 0);
+  const currentTotal = recentDays.reduce((sum, d) => sum + d.count, 0);
 
   let deltaPercent: number | null = null;
-  let deltaLabel = "No prior data";
+  let deltaLabel = "0%";
 
   if (previousTotal > 0) {
     deltaPercent = Math.round(((currentTotal - previousTotal) / previousTotal) * 100);
     deltaLabel = `${Math.abs(deltaPercent)}%`;
   } else if (currentTotal > 0) {
     deltaLabel = "New activity";
-  } else {
-    deltaLabel = "0%";
   }
 
-  const firstRecent = recentDays[0];
-  const lastRecent = recentDays[recentDays.length - 1];
-  const rangeLabel =
-    firstRecent && lastRecent
-      ? formatDayMonthRangeUTC(firstRecent.date, lastRecent.date)
-      : "";
+  const first = recentDays[0];
+  const last = recentDays[recentDays.length - 1];
+  const rangeLabel = first && last ? formatDayMonthRangeUTC(first.date, last.date) : "";
 
-  return {
-    recentDays,
-    currentTotal,
-    previousTotal,
-    deltaPercent,
-    deltaLabel,
-    rangeLabel,
-  };
+  return { recentDays, currentTotal, previousTotal, deltaPercent, deltaLabel, rangeLabel };
 }
-

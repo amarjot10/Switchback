@@ -2,40 +2,25 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { BookingsClient } from "@/components/BookingsClient";
 import { ApiError, getBookings, getOverview, getTours } from "@/lib/api";
-import type { BookingQueryParams, BookingSort, BookingStatus } from "@/lib/types";
+import { parseBookingQuery } from "@/lib/query";
 
 export const dynamic = "force-dynamic";
-
-const VALID_STATUSES = new Set(["Confirmed", "Pending", "Cancelled"]);
 
 interface BookingsPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-function firstValue(value: string | string[] | undefined): string {
-  if (Array.isArray(value)) return value[0] ?? "";
-  return value ?? "";
-}
-
-function parseServerQuery(
-  raw: Record<string, string | string[] | undefined>
-): BookingQueryParams {
-  const q = firstValue(raw.q);
-  const rawStatus = firstValue(raw.status);
-  const status: BookingStatus | "" = VALID_STATUSES.has(rawStatus)
-    ? (rawStatus as BookingStatus)
-    : "";
-  const tour = firstValue(raw.tour);
-  const sort: BookingSort = firstValue(raw.sort) === "oldest" ? "oldest" : "newest";
-  const parsedPage = Number(firstValue(raw.page) || "1");
-  const page = Number.isInteger(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
-
-  return { q, status, tour, sort, page };
+function getParam(
+  raw: Record<string, string | string[] | undefined>,
+  key: string
+): string | undefined {
+  const value = raw[key];
+  return Array.isArray(value) ? value[0] : value;
 }
 
 export default async function BookingsPage({ searchParams }: BookingsPageProps) {
-  const resolvedParams = await searchParams;
-  const query = parseServerQuery(resolvedParams);
+  const rawParams = await searchParams;
+  const query = parseBookingQuery((key) => getParam(rawParams, key));
 
   const [bookingsResult, toursResult, overviewResult] = await Promise.allSettled([
     getBookings(query),
@@ -75,4 +60,3 @@ export default async function BookingsPage({ searchParams }: BookingsPageProps) 
     </div>
   );
 }
-
